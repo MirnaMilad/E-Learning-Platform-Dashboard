@@ -1,0 +1,19 @@
+#!/usr/bin/env sh
+. "$(dirname -- "$0")/_/husky.sh"
+
+# Check if package.json or package-lock.json changed
+prev_ref=$1
+new_ref=$2
+branch_checkout=$3
+
+# Only run on branch checkout
+if [ "$branch_checkout" = "1" ]; then
+  changed_files="$(git diff --name-only $prev_ref $new_ref)"
+  
+  if echo "$changed_files" | grep -q "package.json\|package-lock.json"; then
+    echo ""
+    echo "📦 package.json or package-lock.json changed."
+    echo "   Run 'npm install' to update dependencies."
+    echo ""
+  fi
+fi
